@@ -2,7 +2,7 @@ class San < Formula
   desc "Minimal overhead, maximum agent: a fast, open agent harness for the terminal"
   homepage "https://github.com/genai-io/san"
   # No explicit `version`: it is scanned from the literal release tag in the
-  # URLs below (v1.25.10), so the audit "version redundant" check stays quiet.
+  # URLs below (v1.26.0), so the audit "version redundant" check stays quiet.
   license "Apache-2.0"
 
   livecheck do
@@ -12,19 +12,19 @@ class San < Formula
 
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/genai-io/san/releases/download/v1.25.10/san_darwin_arm64.tar.gz"
-      sha256 "47d0b0bc06ed73b6501e0df00b519dfa3aa743d29e03c3654a1c2da50e6f1a47"
+      url "https://github.com/genai-io/san/releases/download/v1.26.0/san_darwin_arm64.tar.gz"
+      sha256 "2a9e21f664310b492dae3d7ea9401d59d4a1c7b60d3515f4153ec5bc5ed1e5b7"
     else
-      url "https://github.com/genai-io/san/releases/download/v1.25.10/san_darwin_amd64.tar.gz"
-      sha256 "f9b4c8ed00a3eaa107d507bd81e88fd574520b90fef16bdc0ff6969b190774ec"
+      url "https://github.com/genai-io/san/releases/download/v1.26.0/san_darwin_amd64.tar.gz"
+      sha256 "015ee65252a2b4e81b142794ee900133ba33941403e50692cdd15a7c40349d0e"
     end
   elsif OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/genai-io/san/releases/download/v1.25.10/san_linux_arm64.tar.gz"
-      sha256 "7a37266fea17a87e1f21d6019e5dde3aabb994137abb116bbf3b456db976922d"
+      url "https://github.com/genai-io/san/releases/download/v1.26.0/san_linux_arm64.tar.gz"
+      sha256 "b51971604af57864fdb605ff6236b281056f5d9e2e30c972fc110fd7e014cb79"
     else
-      url "https://github.com/genai-io/san/releases/download/v1.25.10/san_linux_amd64.tar.gz"
-      sha256 "39d71407daa50fddac9c794b27a347fc37ef05c884821fa022f5b9fdd0f8b30d"
+      url "https://github.com/genai-io/san/releases/download/v1.26.0/san_linux_amd64.tar.gz"
+      sha256 "1c1e61c0a01b9450670ccfee5075a0996e2192d92d7bf05cb52edc2d36a54b9e"
     end
   else
     odie "Unsupported platform"
