@@ -1,0 +1,23 @@
+cask "san-desktop" do
+  version "__VERSION__"
+  sha256 "__SHA256_DARWIN_ARM64__"
+
+  url "https://github.com/genai-io/san-desktop/releases/download/__TAG__/San-darwin-arm64.dmg"
+  name "San"
+  desc "A quiet, native home for San"
+  homepage "https://github.com/genai-io/san-desktop"
+
+  depends_on arch: :arm64
+
+  app "San.app"
+
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-cr", "#{appdir}/San.app"]
+  end
+
+  zap trash: [
+    "~/Library/Application Support/san-app",
+    "~/Library/Caches/san-app",
+  ]
+end

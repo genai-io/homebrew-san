@@ -1,0 +1,81 @@
+name: Sync cask from san-desktop releases
+
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve latest published genai-io/san-desktop release
+        id: latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag=$(gh release view --repo genai-io/san-desktop --json tagName -q '.tagName' 2>/dev/null || true)
+          if [ -z "$tag" ]; then
+            echo "No published release found on genai-io/san-desktop yet."
+            echo "tag=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Check cask is stale
+        id: stale
+        env:
+          LATEST_TAG: ${{ steps.latest.outputs.tag }}
+        run: |
+          if [ -z "$LATEST_TAG" ]; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          current=""
+          if [ -f Casks/san-desktop.rb ]; then
+            current=$(python3 - <<'PY'
+          import re
+          text = open("Casks/san-desktop.rb").read()
+          m = re.search(r"releases/download/([^/\"]+)", text)
+          print(m.group(1) if m else "")
+          PY
+            )
+          fi
+          echo "current=$current"
+          if [ "$current" != "$LATEST_TAG" ]; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download macOS DMG
+        if: steps.stale.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/san-desktop-release
+          gh release download "${{ steps.latest.outputs.tag }}" --repo genai-io/san-desktop \
+            -p 'San-darwin-arm64.dmg' -D /tmp/san-desktop-release
+
+      - name: Regenerate cask
+        if: steps.stale.outputs.stale == 'true'
+        run: |
+          python3 .github/scripts/update-cask.py \
+            --version "${{ steps.latest.outputs.tag }}" \
+            --dmg /tmp/san-desktop-release/San-darwin-arm64.dmg \
+            --out Casks/san-desktop.rb
+
+      - name: Commit and push
+        if: steps.stale.outputs.stale == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/san-desktop.rb
+          git diff --cached --quiet && { echo "cask unchanged"; exit 0; }
+          git commit -m "chore: sync san-desktop cask to ${{ steps.latest.outputs.tag }}"
+          git push origin main
