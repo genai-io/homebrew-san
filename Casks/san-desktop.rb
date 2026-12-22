@@ -1,8 +1,8 @@
 cask "san-desktop" do
-  version "1.26.1"
-  sha256 "7a8e69b16ff70ddfb9399d8460ceb98ca2e7458d04bd99b8c5b290e3ee4580ca"
+  version "1.26.2"
+  sha256 "a886d4ec64a7b28e25b1ac78b8e76ac34fbc8e18a6adabc887c17b6b1e971d06"
 
-  url "https://github.com/genai-io/san-desktop/releases/download/v1.26.1/San-darwin-arm64.dmg"
+  url "https://github.com/genai-io/san-desktop/releases/download/v1.26.2/San-darwin-arm64.dmg"
   name "San"
   desc "A quiet, native home for San"
   homepage "https://github.com/genai-io/san-desktop"
