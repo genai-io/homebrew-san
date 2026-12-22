@@ -2,7 +2,7 @@ class San < Formula
   desc "Minimal overhead, maximum agent: a fast, open agent harness for the terminal"
   homepage "https://github.com/genai-io/san"
   # No explicit `version`: it is scanned from the literal release tag in the
-  # URLs below (v1.26.1), so the audit "version redundant" check stays quiet.
+  # URLs below (v1.26.2), so the audit "version redundant" check stays quiet.
   license "Apache-2.0"
 
   livecheck do
@@ -12,19 +12,19 @@ class San < Formula
 
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/genai-io/san/releases/download/v1.26.1/san_darwin_arm64.tar.gz"
-      sha256 "be1ebc266216a5cd19452b03a9548c37c2cbdb4c5a53656101230000faf35cb6"
+      url "https://github.com/genai-io/san/releases/download/v1.26.2/san_darwin_arm64.tar.gz"
+      sha256 "527dcf2eb875beabaf4947190c866efdcf0e3fe7bf4bf2091a15e5e2ef7a91c1"
     else
-      url "https://github.com/genai-io/san/releases/download/v1.26.1/san_darwin_amd64.tar.gz"
-      sha256 "7d6aee399d9bc94809f2cc616049f95b9395d0e7a5af06f2a64905cb2bd55a9f"
+      url "https://github.com/genai-io/san/releases/download/v1.26.2/san_darwin_amd64.tar.gz"
+      sha256 "58f56f25685e516cf26fbc9aa45ade282d28308fc44c38540fe2a0dc40b88ada"
     end
   elsif OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/genai-io/san/releases/download/v1.26.1/san_linux_arm64.tar.gz"
-      sha256 "f81c14b3de8bbc47a8f0b5a43ee7701b2152db69b994f5610256bd44e1b2c232"
+      url "https://github.com/genai-io/san/releases/download/v1.26.2/san_linux_arm64.tar.gz"
+      sha256 "4fd40e73351917c3cadb83ba3400cd97ddee82ae386d4f7e827ad6651711af75"
     else
-      url "https://github.com/genai-io/san/releases/download/v1.26.1/san_linux_amd64.tar.gz"
-      sha256 "d91db2e4f6fab0268435cf7a51287816222662daa847584183e64e17944e711d"
+      url "https://github.com/genai-io/san/releases/download/v1.26.2/san_linux_amd64.tar.gz"
+      sha256 "bc0c0e0ab86da8166f6211042265e599142486cd7e8987d084aef70da154636e"
     end
   else
     odie "Unsupported platform"
